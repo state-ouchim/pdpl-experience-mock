@@ -1,0 +1,162 @@
+/* 申込〜口座振替登録の体験画面。styleの直書きはしない（CSP: style-src 'self'） */
+/* 既存の画面（src/style.css）の button・input・見出しの共通の見た目を打ち消す */
+.flowapp button{min-height:0;display:inline-block;font-weight:400;padding:0;gap:0;border-radius:0;background:none;color:inherit;border:0;transition:none;justify-content:flex-start;align-items:stretch}
+.flowapp button:hover{background:none}
+.flowapp input,.flowapp select{margin:0;padding:0;border-radius:0;font-size:inherit;color:inherit;width:auto}
+.flowapp label{margin:0;font-weight:400;font-size:inherit}
+.flowapp h2,.flowapp h3,.flowapp h4{line-height:1.5}
+.flowapp p{margin:0}
+.flowapp ul,.flowapp ol{margin:0}
+.flowapp code{font-size:inherit}
+.flowapp{font-family:"Hiragino Sans","Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif;color:#1f2937;line-height:1.5}
+.flowapp *{box-sizing:border-box}
+.flowapp button{font:inherit;cursor:pointer}
+.flowapp .none{color:#6b7280}
+.flowapp .stage{display:flex;gap:28px;align-items:flex-start;justify-content:center;padding:20px;max-width:1100px;margin:0 auto}
+.flowapp .phone{flex:0 0 392px;width:392px;height:800px;background:#111827;border-radius:46px;padding:12px;box-shadow:0 18px 50px rgba(0,0,0,.28);position:sticky;top:12px}
+.flowapp .phone-notch{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:130px;height:22px;background:#111827;border-radius:0 0 16px 16px;z-index:5}
+.flowapp .phone-screen{position:relative;width:100%;height:100%;background:#fff;border-radius:36px;overflow:hidden;display:flex;flex-direction:column}
+.flowapp .chat{display:flex;flex-direction:column;height:100%;background:#7c9ac4}
+.flowapp .chat-head{flex:none;display:flex;align-items:center;gap:10px;padding:34px 14px 10px;background:#f7f8fa;border-bottom:1px solid #e5e7eb;font-size:15px}
+.flowapp .chat-head b{flex:1}
+.flowapp .chat-head .back{font-size:24px;line-height:1}
+.flowapp .chat-ico{color:#6b7280}
+.flowapp .chat-body{flex:1;overflow-y:auto;padding:12px 10px;display:flex;flex-direction:column;gap:12px}
+.flowapp .chat-empty{margin:auto;text-align:center;color:#eef2f8;font-size:15px}
+.flowapp .chat-empty small{opacity:.85}
+.flowapp .msg{position:relative;max-width:88%;align-self:flex-start;animation:pop .35s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.flowapp .msg-name{font-size:11px;color:#eef2f8;margin:0 0 3px 4px}
+.flowapp .bub{background:#fff;border-radius:4px 16px 16px 16px;padding:10px 12px;font-size:13px;box-shadow:0 1px 1px rgba(0,0,0,.08)}
+.flowapp .bub p{margin:6px 0 0}
+.flowapp .bub.none{color:#6b7280;border:1px dashed #9ca3af}
+.flowapp .bub-h{font-size:11px;color:#6b7280;margin-bottom:2px}
+.flowapp .bub-t{font-weight:700;font-size:14px}
+.flowapp .bub-ex{font-size:10px;color:#e8eef7;margin:2px 4px}
+.flowapp .bub-btns{display:flex;flex-direction:column;gap:4px;margin-top:4px}
+.flowapp .bub-btn{background:#fff;border:1px solid #06c755;color:#06a147;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;text-align:center}
+.flowapp .bub-btn.dashed{border:1px dashed #6b7280;color:#374151;font-weight:400}
+.flowapp .bub-btn small,.flowapp .b-dbtn small{display:block;font-size:10px;color:#6b7280;font-weight:400}
+.flowapp .idtag{display:inline-block;font:600 10px/1 ui-monospace,Menlo,monospace;color:#6b7280;background:rgba(255,255,255,.75);border:1px solid #d1d5db;border-radius:4px;padding:2px 5px}
+.flowapp .msg .idtag{position:absolute;right:-4px;bottom:-14px}
+.flowapp .msg{margin-bottom:6px}
+.flowapp .chat-bar{flex:none;display:flex;gap:8px;align-items:center;background:#f7f8fa;border-top:1px solid #e5e7eb;padding:6px 14px;font-size:12px;color:#6b7280}
+.flowapp .rm-wrap{position:relative;flex:none;background:#fff;border-top:1px solid #d1d5db}
+.flowapp .rm-wrap .idtag{position:absolute;right:4px;top:-18px}
+.flowapp .rm{display:grid;gap:1px;background:#cbd5e1}
+.flowapp .rm-3{grid-template-columns:repeat(3,1fr);height:120px}
+.flowapp .rm-after{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,56px);height:176px}
+.flowapp .rm-wide{grid-column:1 / 3;display:flex}
+.flowapp .rm-wide .rm-cell{flex:1}
+.flowapp .rm-cell{background:#fff;border:0;padding:6px;font-size:13px;font-weight:600;color:#065f46}
+.flowapp .rm-cell:hover{background:#ecfdf5}
+.flowapp .rm-cell.ph{border:1px dashed #9ca3af;color:#6b7280;font-weight:400;font-size:10.5px;background:#fff}
+.flowapp .rm-cap{font-size:10px;color:#6b7280;padding:3px 8px;background:#f7f8fa}
+.flowapp .liff{position:absolute;inset:0;background:#fff;display:flex;flex-direction:column;z-index:3;animation:up .25s ease-out}
+@keyframes up{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.flowapp .liff-bar{flex:none;display:flex;align-items:center;gap:8px;padding:34px 12px 8px;background:#fff;border-bottom:1px solid #e5e7eb}
+.flowapp .liff-x{border:0;background:none;font-size:18px;color:#374151;width:30px}
+.flowapp .liff-t{flex:1;font-size:13px;font-weight:600;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.flowapp .liff-dots{width:30px;text-align:right;color:#6b7280}
+.flowapp .liff-scroll{flex:1;overflow-y:auto;background:#f6f7f9}
+.flowapp .liff-page{position:relative;padding:14px 14px 28px}
+.flowapp .liff-page>.idtag{position:absolute;right:10px;top:6px}
+.flowapp .liff-title{font-size:16px;margin:14px 0 12px}
+.flowapp .b-para{font-size:13px;margin:8px 0;color:#374151}
+.flowapp .b-sh{font-size:13px;margin:14px 0 6px;padding-left:8px;border-left:3px solid #06c755}
+.flowapp .b-fld{display:block;margin:10px 0}
+.flowapp .b-fld span{display:block;font-size:12px;color:#374151;margin-bottom:3px}
+.flowapp .b-fld input,.flowapp .b-fld select{width:100%;height:40px;border:1px solid #cbd5e1;border-radius:8px;padding:0 10px;font:inherit;font-size:14px;background:#fff}
+.flowapp .b-fld small{display:block;font-size:10.5px;color:#6b7280;margin-top:3px}
+.flowapp .b-disp{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:9px 10px;background:#fff;border-bottom:1px solid #eef0f3;font-size:13px}
+.flowapp .b-disp>span{color:#4b5563;flex:none}
+.flowapp .b-disp>b{font-weight:600;text-align:right}
+.flowapp .b-disp.col{display:block}
+.flowapp .b-disp.col>b{display:block;text-align:left;margin-top:3px}
+.flowapp .b-disp em{font-style:normal;font-size:10px;color:#6b7280;background:#eef0f3;border-radius:4px;padding:1px 4px;margin-left:4px;font-weight:400}
+.flowapp .b-disp .none,.flowapp .b-kv dd .none{font-weight:400;font-size:12px}
+.flowapp .b-kv{margin:4px 0 0}
+.flowapp .b-kv div{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:2px 0}
+.flowapp .b-kv dt{color:#4b5563}
+.flowapp .b-kv dd{margin:0;font-weight:600}
+.flowapp .b-chk{display:flex;gap:8px;align-items:flex-start;margin:14px 0 8px;font-size:12.5px;background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:10px}
+.flowapp .b-chk input{margin-top:3px;width:18px;height:18px;flex:none;accent-color:#06c755}
+.flowapp .b-lk{display:block;width:100%;text-align:left;background:#fff;border:1px solid #e5e7eb;border-radius:8px;padding:10px 12px;margin:6px 0;color:#2563eb;text-decoration:underline;font-size:12.5px}
+.flowapp .b-lk.seen{color:#6b7280;text-decoration:none}
+.flowapp .b-lk.seen::after{content:" ✓確認済み";font-size:10.5px;color:#06a147}
+.flowapp .b-btn{display:block;width:100%;margin:14px 0 4px;border:0;border-radius:24px;background:#06c755;color:#fff;font-weight:700;font-size:14px;padding:12px}
+.flowapp .b-btn:disabled{background:#cbd5e1;cursor:not-allowed}
+.flowapp .b-dbtn{display:block;width:100%;margin:12px 0;border:1.5px dashed #6b7280;background:#fff;border-radius:12px;padding:10px;font-size:13px;color:#374151}
+.flowapp .b-none{margin:10px 0;padding:14px 12px;border:1.5px dotted #9ca3af;border-radius:8px;color:#6b7280;font-size:12.5px;background:#fff}
+.flowapp .b-ls{margin:6px 0;padding-left:20px;font-size:12.5px;background:#fff;border-radius:8px;padding-top:6px;padding-bottom:6px;padding-right:10px}
+.flowapp .b-tabs{display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap}
+.flowapp .b-tabs button{border:1px solid #cbd5e1;background:#fff;border-radius:16px;padding:5px 12px;font-size:12px;color:#374151}
+.flowapp .b-tabs button.on{background:#06c755;border-color:#06c755;color:#fff}
+.flowapp .b-link{border:0;background:none;color:#2563eb;text-decoration:underline;font-size:13px;padding:0}
+.flowapp .exp-btn{display:block;width:100%;margin:16px 0 0;border:1.5px solid #f59e0b;background:#fffbeb;color:#92400e;border-radius:10px;padding:9px;font-size:12px}
+.flowapp .end-box{margin-top:16px;padding:12px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:10px;font-size:13px}
+.flowapp .sheet{position:absolute;left:0;right:0;bottom:0;z-index:6;background:#fff;border-radius:18px 18px 0 0;padding:18px 18px 26px;box-shadow:0 -8px 30px rgba(0,0,0,.25);text-align:center;animation:up .2s ease-out}
+.flowapp .sheet-head{font-size:11px;color:#6b7280;margin-bottom:10px}
+.flowapp .sheet-name{font-weight:700;font-size:15px;margin:8px 0 14px}
+.flowapp .sheet-btn{display:block;width:100%;border:1px solid #d1d5db;background:#fff;border-radius:22px;padding:11px;margin:8px 0;font-size:14px}
+.flowapp .sheet-btn.go{background:#06c755;border-color:#06c755;color:#fff;font-weight:700}
+.flowapp .modal{position:absolute;inset:0;z-index:8;background:rgba(17,24,39,.5);display:flex;align-items:center;justify-content:center;padding:24px}
+.flowapp .modal-box{background:#fff;border-radius:14px;padding:18px;width:100%}
+.flowapp .modal-box h3{margin:0 0 8px;font-size:14px}
+.flowapp .toast{position:absolute;left:14px;right:14px;bottom:18px;z-index:9;background:#7f1d1d;color:#fff;border-radius:10px;padding:10px 12px;font-size:12px}
+.flowapp .panel-cp{flex:1;min-width:300px;max-width:520px;font-size:13px}
+.flowapp .cp-now{background:#064e3b;color:#fff;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.flowapp .cp-id{font:700 17px ui-monospace,Menlo,monospace}
+.flowapp .cp-t{font-size:14px;margin-top:2px}
+.flowapp .cp-m{font-size:11.5px;opacity:.85;margin-top:2px}
+.flowapp .cp-m em{font-style:normal;background:#f59e0b;color:#fff;border-radius:4px;padding:0 5px;margin-left:4px}
+.flowapp .cp-sec{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:12px 14px;margin-bottom:12px}
+.flowapp .cp-sec h4{margin:0 0 8px;font-size:12.5px;color:#065f46}
+.flowapp .cp-guide{margin:4px 0;color:#374151}
+.flowapp .cp-btn{display:block;width:100%;text-align:left;border:1px solid #d1d5db;background:#f9fafb;border-radius:8px;padding:8px 10px;margin:6px 0 0;font-size:12.5px}
+.flowapp .cp-btn.main{background:#06c755;border-color:#06c755;color:#fff;font-weight:700;text-align:center}
+.flowapp .cp-sw{margin:8px 0}
+.flowapp .cp-sw>span{display:block;font-size:11.5px;color:#4b5563;margin-bottom:3px}
+.flowapp .cp-sw button{border:1px solid #cbd5e1;background:#fff;border-radius:14px;padding:3px 10px;margin:0 4px 4px 0;font-size:12px}
+.flowapp .cp-sw button.on{background:#064e3b;color:#fff;border-color:#064e3b}
+.flowapp .cp-flow{margin:0;padding-left:0;list-style:none;font-size:11.5px}
+.flowapp .cp-flow li{padding:2px 0 2px 16px;position:relative;color:#9ca3af}
+.flowapp .cp-flow li::before{content:"○";position:absolute;left:0}
+.flowapp .cp-flow li.done{color:#065f46}
+.flowapp .cp-flow li.done::before{content:"●"}
+.flowapp .cp-flow code{font-size:11px}
+.flowapp .cp-notes{background:#fff;border:1px solid #e5e7eb;border-radius:12px;padding:10px 14px;margin-bottom:12px;font-size:12px}
+.flowapp .cp-notes summary{cursor:pointer;font-weight:600;color:#065f46}
+.flowapp .cp-notes ul{margin:6px 0 0;padding-left:18px}
+.flowapp .qr-card{border:1px dashed #9ca3af;border-radius:10px;padding:10px 12px;background:#fafafa}
+.flowapp .qr-card p{font-size:11.5px;color:#6b7280;margin:4px 0}
+.flowapp .qr-btn{display:flex;gap:10px;align-items:center;width:100%;border:1px solid #d1d5db;background:#fff;border-radius:8px;padding:8px 10px;margin:6px 0 0;text-align:left}
+.flowapp .qrbox{font-size:28px;line-height:1}
+.flowapp .qr-btn small{display:block;color:#6b7280;font-size:10.5px}
+.flowapp .mwin{border:1px solid #cbd5e1;border-radius:8px;overflow:hidden;background:#fff;margin-bottom:6px}
+.flowapp .mwin-bar{display:flex;align-items:center;gap:8px;background:#e5e7eb;padding:6px 10px;font-size:11px}
+.flowapp .mwin-dots i{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9ca3af;margin-right:3px}
+.flowapp .mwin-title{flex:1;color:#374151}
+.flowapp .mwin-body{padding:10px 12px;background:#fff}
+.flowapp .mwin-h{margin:0 0 6px;font-size:13px}
+.flowapp .mwin .b-none{margin:6px 0}
+.flowapp .mwin .b-btn{display:none}
+@media (max-width:900px){.flowapp .stage{flex-direction:column;align-items:center}
+.flowapp .panel-cp{max-width:392px;width:100%}
+.flowapp .phone{position:static}}
+.flowapp .liffonly{max-width:520px;margin:0 auto;background:#f6f7f9;min-height:100vh}
+.flowapp .liffonly .liff-page{padding-bottom:40px}
+.flowapp .xp{margin:16px 14px 40px;background:#fff;border:1px dashed #9ca3af;border-radius:12px;padding:12px 14px;font-size:12.5px}
+.flowapp .xp summary{cursor:pointer;font-weight:700;color:#065f46}
+.flowapp .xp .cp-sw{margin:10px 0}
+.flowapp .xp .cp-btn.main{margin-top:10px}
+.flowapp .xp-sim{margin-top:10px;border-top:1px solid #e5e7eb;padding-top:8px}
+.flowapp .xp-sim .msg{max-width:100%}
+.flowapp .xp-sim .bub-btn{pointer-events:auto}
+.mock-head{max-width:1100px;margin:0 auto;padding:18px 20px 0;font-family:"Hiragino Sans","Noto Sans CJK JP","Yu Gothic",Meiryo,sans-serif}
+.mock-head h1{margin:0;font-size:18px}
+.mock-head p{margin:4px 0 0;font-size:12px;color:#4b5563}
+.flowapp .liffonly .modal{position:fixed}
+.flowapp .toast.static{position:static;margin:10px 14px}
+.flowapp .xp h4{margin:12px 0 4px;font-size:12px;color:#065f46}
+.flowapp .xp ul{margin:4px 0;padding-left:18px}
